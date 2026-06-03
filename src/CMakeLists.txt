@@ -687,7 +687,7 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Emscripten")
   # in this file.
   # PTHREAD_POOL_SIZE=4 creates a pool of 4 workers for thread spawning
   # This generates lean.worker.js alongside lean.js
-  string(APPEND LEAN_EXE_LINKER_FLAGS " ${LIB}/temp/libleanshell.a ${TOOLCHAIN_STATIC_LINKER_FLAGS} ${EMSCRIPTEN_SETTINGS} -lnodefs.js -s EXIT_RUNTIME=1 -s MAIN_MODULE=1 -s LINKABLE=1 -s EXPORT_ALL=1 -s ERROR_ON_UNDEFINED_SYMBOLS=0 -sPTHREAD_POOL_SIZE=4")
+  string(APPEND LEAN_EXE_LINKER_FLAGS " ${LIB}/temp/libleanshell.a ${TOOLCHAIN_STATIC_LINKER_FLAGS} ${EMSCRIPTEN_SETTINGS} -lnodefs.js -s EXIT_RUNTIME=1 -s MAIN_MODULE=1 -s LINKABLE=1 -s EXPORT_ALL=1 -s ERROR_ON_UNDEFINED_SYMBOLS=0 -sPTHREAD_POOL_SIZE=8 -sPROXY_TO_PTHREAD=1")
 endif()
 
 # Build the compiler using the bootstrapped C sources for stage0, and use
